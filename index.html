@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أسس الأملاك - موقع العقارات الرائد</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            direction: rtl;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #ffffff 0%, #f1f3f4 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .navbar {
+            padding: 1rem 0;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-brand h1 {
+            color: #495057;
+            font-weight: 700;
+            font-size: 1.8rem;
+        }
+
+        .nav-brand i {
+            color: #6c757d;
+            margin-left: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #495057;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            color: #6c757d;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            right: 0;
+            background-color: #6c757d;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .admin-btn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(108, 117, 125, 0.3);
+        }
+
+        .admin-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 117, 125, 0.4);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: #495057;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #e9ecef 50%, #f8f9fa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #495057;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #6c757d;
+            margin-bottom: 3rem;
+            font-weight: 400;
+        }
+
+        .search-container {
+            margin-top: 2rem;
+        }
+
+        .search-box {
+            display: flex;
+            background: white;
+            border-radius: 50px;
+            padding: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+
+        .search-box input,
+        .search-box select {
+            border: none;
+            padding: 15px 20px;
+            font-size: 1rem;
+            outline: none;
+            background: transparent;
+            flex: 1;
+            color: #495057;
+        }
+
+        .search-box input::placeholder {
+            color: #adb5bd;
+        }
+
+        .search-btn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .search-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        /* Properties Section */
+        .properties-section {
+            padding: 80px 0;
+            background: #ffffff;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #495057;
+            margin-bottom: 3rem;
+            font-weight: 600;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .property-card:hover .property-image {
+            transform: scale(1.05);
+        }
+
+        .property-content {
+            padding: 1.5rem;
+        }
+
+        .property-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #495057;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-location {
+            color: #6c757d;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #495057;
+            margin-bottom: 1rem;
+        }
+
+        .property-description {
+            color: #6c757d;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .contact-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            justify-content: center;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .edit-btn, .delete-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
+            color: white;
+        }
+
+        .delete-btn {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+
+        .edit-btn:hover, .delete-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .featured-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, #ffc107 0%, #e0a800 100%);
+            color: #495057;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.2rem;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .contact-item i {
+            color: #6c757d;
+            font-size: 1.5rem;
+        }
+
+        .whatsapp-btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: #495057;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Loading Spinner */
+        .loading-spinner {
+            text-align: center;
+            padding: 3rem;
+            color: #6c757d;
+        }
+
+        .loading-spinner i {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Modal Styles - IMPROVED */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            overflow-y: auto; /* Allow scrolling in modal */
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 2% auto; /* Reduced margin for better mobile experience */
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+            max-height: 95vh; /* Limit height to viewport */
+            overflow-y: auto; /* Allow scrolling within modal content */
+        }
+
+        .modal-content.large {
+            max-width: 800px;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close {
+            color: #adb5bd;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: color 0.3s ease;
+            position: sticky; /* Make close button sticky */
+            top: 0;
+            z-index: 1;
+        }
+
+        .close:hover {
+            color: #495057;
+        }
+
+        .modal h2 {
+            color: #495057;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: sticky; /* Make title sticky */
+            top: 0;
+            background: white;
+            padding: 10px 0;
+            z-index: 1;
+        }
+
+        /* Form Styles - IMPROVED */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Make form responsive on mobile */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: 1% auto;
+                width: 95%;
+                padding: 1.5rem;
+            }
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #6c757d;
+            background: white;
+        }
+
+        /* Image Upload Styles - IMPROVED */
+        .image-upload-container {
+            border: 2px dashed #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+        }
+
+        .image-upload-container:hover {
+            border-color: #6c757d;
+            background: white;
+        }
+
+        .image-upload-container.dragover {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .upload-text {
+            color: #6c757d;
+            margin-bottom: 1rem;
+        }
+
+        .upload-button {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 117, 125, 0.4);
+        }
+
+        #imagePreview {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .image-preview-item {
+            position: relative;
+            display: inline-block;
+        }
+
+        .image-preview-item img {
+            max-width: 150px;
+            max-height: 120px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            object-fit: cover;
+        }
+
+        .image-remove-btn {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+            position: sticky; /* Make form actions sticky */
+            bottom: 0;
+            background: white;
+            padding: 15px 0;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .submit-btn, .cancel-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+            color: white;
+        }
+
+        .cancel-btn {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .submit-btn:hover, .cancel-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Admin Panel */
+        .admin-panel {
+            background: white;
+            margin: 100px auto 50px;
+            max-width: 1200px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #495057 0%, #6c757d 100%);
+            color: white;
+            padding: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .admin-header h2 {
+            margin: 0;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .admin-content {
+            padding: 2rem;
+        }
+
+        .add-btn {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .add-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(40, 167, 69, 0.4);
+        }
+
+        .admin-properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 3000;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            animation: slideInRight 0.3s ease;
+            max-width: 300px;
+        }
+
+        .notification.success {
+            background: #28a745;
+            color: white;
+        }
+
+        .notification.error {
+            background: #dc3545;
+            color: white;
+        }
+
+        .notification.info {
+            background: #6c757d;
+            color: white;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .notification-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-close {
+            background: none;
+            border: none;
+            color: inherit;
+            font-size: 18px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+
+            .search-box input,
+            .search-box select {
+                border-radius: 10px;
+                margin-bottom: 10px;
+            }
+
+            .search-btn {
+                border-radius: 10px;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .properties-grid,
+            .admin-properties-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1><i class="fas fa-building"></i>أسس الأملاك</h1>
+                </div>
+                <div class="nav-menu">
+                    <a href="#home" class="nav-link" onclick="scrollToSection('home')">الرئيسية</a>
+                    <a href="#properties" class="nav-link" onclick="scrollToSection('properties')">العقارات</a>
+                    <a href="#contact" class="nav-link" onclick="scrollToSection('contact')">تواصل معنا</a>
+                    <button id="adminBtn" class="admin-btn" onclick="handleAdminClick()">
+                        <i class="fas fa-sign-in-alt"></i>
+                        تسجيل الدخول
+                    </button>
+                </div>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">أسس الأملاك</h1>
+            <p class="hero-subtitle">موقعك الأول للعقارات المميزة في المملكة العربية السعودية</p>
+            
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="ابحث عن العقار المناسب...">
+                    <select id="propertyTypeFilter">
+                        <option value="">جميع الأنواع</option>
+                        <option value="شقة">شقة</option>
+                        <option value="فيلا">فيلا</option>
+                        <option value="أرض">أرض</option>
+                        <option value="محل تجاري">محل تجاري</option>
+                    </select>
+                    <button class="search-btn" onclick="performSearch()">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section id="properties" class="properties-section">
+        <div class="container">
+            <h2 class="section-title">العقارات المتاحة</h2>
+            <div id="propertiesGrid" class="properties-grid">
+                <!-- Properties will be loaded here -->
+            </div>
+            <div id="loadingSpinner" class="loading-spinner hidden">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>جاري تحميل العقارات...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2 class="section-title">تواصل معنا</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>053162211</span>
+                </div>
+                <div class="contact-item">
+                    <a href="https://wa.me/966053162211" target="_blank" class="whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i>
+                        تواصل عبر الواتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 أسس الأملاك. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('adminModal')">&times;</span>
+            <h2>تسجيل دخول المدير</h2>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="username">اسم المستخدم:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">كلمة المرور:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="submit-btn">تسجيل الدخول</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="admin-panel hidden">
+        <div class="admin-header">
+            <h2>لوحة إدارة العقارات</h2>
+            <button class="logout-btn" onclick="handleLogout()">تسجيل الخروج</button>
+        </div>
+        <div class="admin-content">
+            <button class="add-btn" onclick="showAddPropertyModal()">
+                <i class="fas fa-plus"></i>
+                إضافة عقار جديد
+            </button>
+            <div id="adminPropertiesGrid" class="admin-properties-grid">
+                <!-- Admin properties will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Property Form Modal - IMPROVED -->
+    <div id="propertyModal" class="modal">
+        <div class="modal-content large">
+            <span class="close" onclick="closeModal('propertyModal')">&times;</span>
+            <h2 id="propertyModalTitle">إضافة عقار جديد</h2>
+            <form id="propertyForm" onsubmit="handlePropertySubmit(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propertyTitle">عنوان العقار:</label>
+                        <input type="text" id="propertyTitle" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyPrice">السعر (ريال):</label>
+                        <input type="number" id="propertyPrice" name="price" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propertyLocation">الموقع:</label>
+                        <input type="text" id="propertyLocation" name="location" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyType">نوع العقار:</label>
+                        <select id="propertyType" name="property_type" required>
+                            <option value="">اختر النوع</option>
+                            <option value="شقة">شقة</option>
+                            <option value="فيلا">فيلا</option>
+                            <option value="أرض">أرض</option>
+                            <option value="محل تجاري">محل تجاري</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propertyArea">المساحة (متر مربع):</label>
+                        <input type="number" id="propertyArea" name="area" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="propertyBedrooms">عدد الغرف:</label>
+                        <input type="number" id="propertyBedrooms" name="bedrooms" min="0">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="propertyBathrooms">عدد الحمامات:</label>
+                        <input type="number" id="propertyBathrooms" name="bathrooms" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label>عقار مميز:</label>
+                        <label style="display: flex; align-items: center; gap: 10px; margin-top: 10px;">
+                            <input type="checkbox" id="propertyFeatured" name="is_featured">
+                            <span>تمييز هذا العقار</span>
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- IMPROVED Image Upload Section -->
+                <div class="form-group">
+                    <label>صور العقار:</label>
+                    <div class="image-upload-container" id="imageUploadContainer">
+                        <div class="upload-icon">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </div>
+                        <div class="upload-text">
+                            اسحب الصور هنا أو انقر للاختيار
+                        </div>
+                        <button type="button" class="upload-button" onclick="document.getElementById('propertyImages').click()">
+                            اختيار الصور
+                        </button>
+                        <input type="file" id="propertyImages" accept="image/*" multiple style="display: none;" onchange="handleImagePreview(event)">
+                    </div>
+                    <div id="imagePreview"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="propertyDescription">وصف العقار:</label>
+                    <textarea id="propertyDescription" name="description" rows="4" required placeholder="اكتب وصفاً مفصلاً للعقار..."></textarea>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-save"></i>
+                        حفظ العقار
+                    </button>
+                    <button type="button" class="cancel-btn" onclick="closeModal('propertyModal')">
+                        <i class="fas fa-times"></i>
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let isAdmin = false;
+        let currentEditingProperty = null;
+        let selectedImages = []; // Store selected images
+        let properties = [
+            {
+                id: 1,
+                title: "شقة فاخرة في حي الملك فهد",
+                description: "شقة فاخرة ومجهزة بالكامل في موقع مميز بحي الملك فهد. تتميز بالتشطيبات العالية والإطلالة الرائعة. قريبة من جميع الخدمات والمرافق.",
+                price: 450000,
+                location: "الرياض - حي الملك فهد",
+                property_type: "شقة",
+                area: 120,
+                bedrooms: 3,
+                bathrooms: 2,
+                images: [], // Changed from image_filename to images array
+                contact_phone: "053162211",
+                is_featured: true,
+                created_at: new Date().toISOString()
+            },
+            {
+                id: 2,
+                title: "فيلا عصرية في حي النرجس",
+                description: "فيلا عصرية بتصميم حديث في حي النرجس الراقي. تحتوي على حديقة واسعة ومسبح خاص. مناسبة للعائلات الكبيرة.",
+                price: 850000,
+                location: "الرياض - حي النرجس",
+                property_type: "فيلا",
+                area: 300,
+                bedrooms: 5,
+                bathrooms: 4,
+                images: [],
+                contact_phone: "053162211",
+                is_featured: false,
+                created_at: new Date().toISOString()
+            },
+            {
+                id: 3,
+                title: "أرض تجارية في شارع الملك فهد",
+                description: "أرض تجارية في موقع استراتيجي على شارع الملك فهد الرئيسي. مناسبة للاستثمار التجاري والمشاريع الكبيرة.",
+                price: 1200000,
+                location: "الرياض - شارع الملك فهد",
+                property_type: "أرض",
+                area: 500,
+                bedrooms: 0,
+                bathrooms: 0,
+                images: [],
+                contact_phone: "053162211",
+                is_featured: true,
+                created_at: new Date().toISOString()
+            }
+        ];
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProperties();
+            setupEventListeners();
+            setupImageUpload();
+        });
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Search functionality
+            document.getElementById('searchInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            document.getElementById('propertyTypeFilter').addEventListener('change', performSearch);
+
+            // Close modals when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target.classList.contains('modal')) {
+                    closeModal(e.target.id);
+                }
+            });
+        }
+
+        // IMPROVED: Setup drag and drop image upload
+        function setupImageUpload() {
+            const uploadContainer = document.getElementById('imageUploadContainer');
+            
+            // Drag and drop events
+            uploadContainer.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                uploadContainer.classList.add('dragover');
+            });
+            
+            uploadContainer.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                uploadContainer.classList.remove('dragover');
+            });
+            
+            uploadContainer.addEventListener('drop', function(e) {
+                e.preventDefault();
+                uploadContainer.classList.remove('dragover');
+                
+                const files = Array.from(e.dataTransfer.files).filter(file => file.type.startsWith('image/'));
+                handleImageFiles(files);
+            });
+            
+            // Click to upload
+            uploadContainer.addEventListener('click', function(e) {
+                if (e.target === uploadContainer || e.target.closest('.upload-icon') || e.target.closest('.upload-text')) {
+                    document.getElementById('propertyImages').click();
+                }
+            });
+        }
+
+        // IMPROVED: Handle image files
+        function handleImageFiles(files) {
+            Array.from(files).forEach(file => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        selectedImages.push({
+                            file: file,
+                            dataUrl: e.target.result,
+                            name: file.name
+                        });
+                        updateImagePreview();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        }
+
+        // IMPROVED: Handle image preview
+        function handleImagePreview(e) {
+            const files = Array.from(e.target.files);
+            handleImageFiles(files);
+        }
+
+        // IMPROVED: Update image preview
+        function updateImagePreview() {
+            const preview = document.getElementById('imagePreview');
+            
+            if (selectedImages.length === 0) {
+                preview.innerHTML = '';
+                return;
+            }
+            
+            preview.innerHTML = selectedImages.map((image, index) => `
+                <div class="image-preview-item">
+                    <img src="${image.dataUrl}" alt="${image.name}">
+                    <button type="button" class="image-remove-btn" onclick="removeImage(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // IMPROVED: Remove image from selection
+        function removeImage(index) {
+            selectedImages.splice(index, 1);
+            updateImagePreview();
+        }
+
+        // Handle admin button click
+        function handleAdminClick() {
+            if (isAdmin) {
+                showAdminPanel();
+            } else {
+                showModal('adminModal');
+            }
+        }
+
+        // Handle login
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            const username = formData.get('username');
+            const password = formData.get('password');
+
+            if (username === 'admin' && password === 'admin') {
+                isAdmin = true;
+                closeModal('adminModal');
+                showAdminPanel();
+                document.getElementById('adminBtn').innerHTML = '<i class="fas fa-cog"></i> لوحة الإدارة';
+                showNotification('تم تسجيل الدخول بنجاح', 'success');
+                document.getElementById('loginForm').reset();
+            } else {
+                showNotification('اسم المستخدم أو كلمة المرور غير صحيحة', 'error');
+            }
+        }
+
+        // Handle logout
+        function handleLogout() {
+            isAdmin = false;
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('adminBtn').innerHTML = '<i class="fas fa-sign-in-alt"></i> تسجيل الدخول';
+            showNotification('تم تسجيل الخروج بنجاح', 'success');
+            loadProperties(); // Reload to hide admin actions
+        }
+
+        // Perform search
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value;
+            const propertyType = document.getElementById('propertyTypeFilter').value;
+            loadProperties(searchTerm, propertyType);
+        }
+
+        // Show add property modal
+        function showAddPropertyModal() {
+            currentEditingProperty = null;
+            selectedImages = []; // Reset selected images
+            document.getElementById('propertyModalTitle').textContent = 'إضافة عقار جديد';
+            document.getElementById('propertyForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+            showModal('propertyModal');
+        }
+
+        // Load properties
+        function loadProperties(searchTerm = '', propertyType = '') {
+            showLoading(true);
+            
+            setTimeout(() => {
+                let filteredProperties = properties;
+                
+                if (searchTerm) {
+                    filteredProperties = filteredProperties.filter(property => 
+                        property.title.includes(searchTerm) || 
+                        property.location.includes(searchTerm) ||
+                        property.description.includes(searchTerm)
+                    );
+                }
+                
+                if (propertyType) {
+                    filteredProperties = filteredProperties.filter(property => 
+                        property.property_type === propertyType
+                    );
+                }
+
+                displayProperties(filteredProperties);
+                
+                if (isAdmin) {
+                    displayAdminProperties(properties);
+                }
+                
+                showLoading(false);
+            }, 500);
+        }
+
+        // Display properties
+        function displayProperties(propertiesToShow) {
+            const propertiesGrid = document.getElementById('propertiesGrid');
+            
+            if (propertiesToShow.length === 0) {
+                propertiesGrid.innerHTML = '<div style="text-align: center; padding: 3rem; color: #6c757d;"><p>لا توجد عقارات متاحة حالياً</p></div>';
+                return;
+            }
+
+            propertiesGrid.innerHTML = propertiesToShow.map(property => {
+                // Use first image if available, otherwise use placeholder
+                const imageUrl = property.images && property.images.length > 0 
+                    ? property.images[0] 
+                    : "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI2Y4ZjlmYSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQ2Fpcm8sIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNmM3NTdkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+c9mI2LHYqSDYp9mE2LnZgtin2LE8L3RleHQ+Cjwvc3ZnPgo=";
+                
+                return `
+                    <div class="property-card">
+                        ${property.is_featured ? '<div class="featured-badge">مميز</div>' : ''}
+                        <img src="${imageUrl}" alt="${property.title}" class="property-image">
+                        <div class="property-content">
+                            <h3 class="property-title">${property.title}</h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${property.location}
+                            </div>
+                            <div class="property-details">
+                                <span><i class="fas fa-home"></i> ${property.property_type}</span>
+                                <span><i class="fas fa-expand-arrows-alt"></i> ${property.area} م²</span>
+                                ${property.bedrooms > 0 ? `<span><i class="fas fa-bed"></i> ${property.bedrooms}</span>` : ''}
+                            </div>
+                            <div class="property-price">${formatPrice(property.price)} ريال</div>
+                            <p class="property-description">${property.description.substring(0, 100)}...</p>
+                            <div class="property-actions">
+                                <a href="https://wa.me/966${property.contact_phone}?text=مرحباً، أريد الاستفسار عن العقار: ${property.title}" 
+                                   target="_blank" class="contact-btn">
+                                    <i class="fab fa-whatsapp"></i>
+                                    تواصل معنا
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Display admin properties
+        function displayAdminProperties(propertiesToShow) {
+            const adminPropertiesGrid = document.getElementById('adminPropertiesGrid');
+            
+            if (propertiesToShow.length === 0) {
+                adminPropertiesGrid.innerHTML = '<div style="text-align: center; padding: 3rem; color: #6c757d;"><p>لا توجد عقارات مضافة</p></div>';
+                return;
+            }
+
+            adminPropertiesGrid.innerHTML = propertiesToShow.map(property => {
+                // Use first image if available, otherwise use placeholder
+                const imageUrl = property.images && property.images.length > 0 
+                    ? property.images[0] 
+                    : "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iI2Y4ZjlmYSIvPgogIDx0ZXh0IHg9IjUwJSIgeT0iNTAlIiBmb250LWZhbWlseT0iQ2Fpcm8sIEFyaWFsLCBzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmaWxsPSIjNmM3NTdkIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBkeT0iLjNlbSI+c9mI2LHYqSDYp9mE2LnZgtin2LE8L3RleHQ+Cjwvc3ZnPgo=";
+                
+                return `
+                    <div class="property-card">
+                        ${property.is_featured ? '<div class="featured-badge">مميز</div>' : ''}
+                        <img src="${imageUrl}" alt="${property.title}" class="property-image">
+                        <div class="property-content">
+                            <h3 class="property-title">${property.title}</h3>
+                            <div class="property-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                ${property.location}
+                            </div>
+                            <div class="property-details">
+                                <span><i class="fas fa-home"></i> ${property.property_type}</span>
+                                <span><i class="fas fa-expand-arrows-alt"></i> ${property.area} م²</span>
+                                ${property.bedrooms > 0 ? `<span><i class="fas fa-bed"></i> ${property.bedrooms}</span>` : ''}
+                            </div>
+                            <div class="property-price">${formatPrice(property.price)} ريال</div>
+                            <p class="property-description">${property.description.substring(0, 100)}...</p>
+                            <div class="property-actions">
+                                <button class="edit-btn" onclick="editProperty(${property.id})">
+                                    <i class="fas fa-edit"></i>
+                                    تعديل
+                                </button>
+                                <button class="delete-btn" onclick="deleteProperty(${property.id})">
+                                    <i class="fas fa-trash"></i>
+                                    حذف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // IMPROVED: Handle property form submission
+        function handlePropertySubmit(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(e.target);
+            
+            const propertyData = {
+                id: currentEditingProperty || Date.now(),
+                title: formData.get('title'),
+                description: formData.get('description'),
+                price: parseFloat(formData.get('price')),
+                location: formData.get('location'),
+                property_type: formData.get('property_type'),
+                area: parseFloat(formData.get('area')),
+                bedrooms: parseInt(formData.get('bedrooms')) || 0,
+                bathrooms: parseInt(formData.get('bathrooms')) || 0,
+                is_featured: document.getElementById('propertyFeatured').checked,
+                contact_phone: "053162211",
+                created_at: new Date().toISOString(),
+                images: selectedImages.map(img => img.dataUrl) // Store image data URLs
+            };
+            
+            if (currentEditingProperty) {
+                // Update existing property
+                const index = properties.findIndex(p => p.id === currentEditingProperty);
+                if (index !== -1) {
+                    properties[index] = { ...properties[index], ...propertyData };
+                    showNotification('تم تحديث العقار بنجاح', 'success');
+                }
+            } else {
+                // Add new property
+                properties.push(propertyData);
+                showNotification('تم إضافة العقار بنجاح', 'success');
+            }
+            
+            closeModal('propertyModal');
+            loadProperties();
+        }
+
+        // IMPROVED: Edit property
+        function editProperty(propertyId) {
+            const property = properties.find(p => p.id === propertyId);
+            if (!property) return;
+            
+            currentEditingProperty = propertyId;
+            document.getElementById('propertyModalTitle').textContent = 'تعديل العقار';
+            
+            // Fill form with property data
+            document.getElementById('propertyTitle').value = property.title;
+            document.getElementById('propertyDescription').value = property.description;
+            document.getElementById('propertyPrice').value = property.price;
+            document.getElementById('propertyLocation').value = property.location;
+            document.getElementById('propertyType').value = property.property_type;
+            document.getElementById('propertyArea').value = property.area;
+            document.getElementById('propertyBedrooms').value = property.bedrooms;
+            document.getElementById('propertyBathrooms').value = property.bathrooms;
+            document.getElementById('propertyFeatured').checked = property.is_featured;
+            
+            // Load existing images
+            selectedImages = property.images ? property.images.map((img, index) => ({
+                dataUrl: img,
+                name: `image_${index}.jpg`,
+                file: null
+            })) : [];
+            
+            updateImagePreview();
+            
+            showModal('propertyModal');
+        }
+
+        // Delete property
+        function deleteProperty(propertyId) {
+            if (!confirm('هل أنت متأكد من حذف هذا العقار؟')) {
+                return;
+            }
+            
+            const index = properties.findIndex(p => p.id === propertyId);
+            if (index !== -1) {
+                properties.splice(index, 1);
+                loadProperties();
+                showNotification('تم حذف العقار بنجاح', 'success');
+            }
+        }
+
+        // Show admin panel
+        function showAdminPanel() {
+            document.getElementById('adminPanel').classList.remove('hidden');
+            loadProperties();
+            scrollToSection('properties');
+        }
+
+        // Show modal
+        function showModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+            document.body.style.overflow = 'auto';
+            
+            // Reset form and images when closing property modal
+            if (modalId === 'propertyModal') {
+                selectedImages = [];
+                document.getElementById('imagePreview').innerHTML = '';
+            }
+        }
+
+        // Show loading spinner
+        function showLoading(show) {
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            const propertiesGrid = document.getElementById('propertiesGrid');
+            
+            if (show) {
+                loadingSpinner.classList.remove('hidden');
+                propertiesGrid.style.display = 'none';
+            } else {
+                loadingSpinner.classList.add('hidden');
+                propertiesGrid.style.display = 'grid';
+            }
+        }
+
+        // Format price with commas
+        function formatPrice(price) {
+            return price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <span>${message}</span>
+                    <button class="notification-close" onclick="this.parentElement.parentElement.remove()">&times;</button>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            const element = document.getElementById(sectionId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
+
